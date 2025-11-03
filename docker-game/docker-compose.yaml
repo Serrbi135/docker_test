@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: game_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: game_db_flask
+      MYSQL_USER: Zlata1
+      MYSQL_PASSWORD: Bulochka136
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    container_name: game_backend
+    ports:
+      - "5000:5000"
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_USER: Zlata1
+      MYSQL_PASSWORD: Bulochka136
+      MYSQL_DB: game_db_flask
+    depends_on:
+      - mysql
+    restart: unless-stopped
+
+  unity-game:
+    build: ./unity-game
+    container_name: unity_game
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
