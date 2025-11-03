@@ -31,11 +31,11 @@ services:
     restart: unless-stopped
 
   unity-game:
-    build: ./unity-game
-    container_name: unity_game
-    depends_on:
-      - backend
-    restart: unless-stopped
+  build: 
+    context: .
+    dockerfile: unity-game/Dockerfile
+  depends_on:
+    - backend
 
 volumes:
   mysql_data:
